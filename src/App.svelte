@@ -5,394 +5,1145 @@
 
   gsap.registerPlugin(ScrollTrigger);
 
-  const stats = [
-    { value: '∞', label: 'Monthly headaches removed' },
-    { value: '-100%*', label: 'Stale screen syndrome' },
-    { value: '+', label: 'Brand consistency' },
-    { value: 'MAX', label: 'Visual impact' }
-  ];
-
-  const features = [
+  const services = [
     {
-      title: 'Managed display updates',
-      copy: 'We keep your venue screens current on a monthly subscription, so your content never feels tired, forgotten, or patched together at the last minute.'
+      icon: '▶',
+      title: 'Video Content',
+      desc: 'Cinematic promos, animated loops, and motion-led campaigns that stop guests in their tracks.'
     },
     {
-      title: 'Custom branded content',
-      copy: 'Promos, menus, motion graphics, events, welcome screens, and venue visuals tailored to your brand and atmosphere.'
+      icon: '⬡',
+      title: 'Interactive Holes',
+      desc: 'Reactive display moments that turn each hole into a theatrical experience guests remember.'
     },
     {
-      title: 'Video content & interactive holes',
-      copy: 'Turn ordinary display moments into theatrical little showpieces that add energy, anticipation, and a more premium guest experience.'
+      icon: '◈',
+      title: 'Seasonal Campaigns',
+      desc: 'Halloween takeovers, Christmas spectacles, Easter hunts — fresh content every season, on schedule.'
     },
     {
-      title: 'Subscription simplicity',
-      copy: 'Predictable creative support without irregular design costs, rushed one-off jobs, or old slides looping into oblivion.'
+      icon: '◎',
+      title: 'Branded Screens',
+      desc: 'Welcome screens, menus, upsells, and event graphics that look like a proper creative team made them.'
+    },
+    {
+      icon: '⟳',
+      title: 'Monthly Updates',
+      desc: 'A rolling subscription keeps every screen current. No stale loops. No last-minute scrambles.'
+    },
+    {
+      icon: '✦',
+      title: 'Custom Retainers',
+      desc: 'For venues that want ongoing creative direction and a dedicated digital display partner.'
     }
   ];
 
-  const plans = [
-    {
-      name: 'Refresh',
-      price: 'Monthly subscription',
-      desc: 'For venues that need polished, regular day-to-day screen updates.',
-      bullets: ['Branded screen graphics', 'Regular content swaps', 'Promotions & events', 'Fast-turnaround updates']
-    },
-    {
-      name: 'Showtime',
-      price: 'Subscription + motion',
-      desc: 'For venues that want animated content and a more cinematic digital presence.',
-      bullets: ['Everything in Refresh', 'Animated promos', 'Motion-led campaigns', 'Launch & event content']
-    },
-    {
-      name: 'Interactive',
-      price: 'Custom retainer',
-      desc: 'For venues that want reactive moments, display spectacle, and attraction-style digital content.',
-      bullets: ['Interactive display concepts', 'Attraction-style moments', 'Playable / reactive visuals', 'Ongoing creative direction']
-    }
-  ];
+  const clients = ['Parkdean Resorts', 'Putt Putt', 'Adventure Golf', 'Flip Out', 'Golf Fang'];
 
-  const floatingCards = [
-    { title: 'Halloween takeover', x: '7%', y: '14%', r: -8 },
-    { title: '2-for-1 Tuesday', x: '73%', y: '18%', r: 7 },
-    { title: 'Interactive hole intro', x: '10%', y: '72%', r: -5 },
-    { title: 'Kids party welcome screen', x: '67%', y: '74%', r: 8 }
-  ];
-
-  let hero;
-  let glow;
-  let mockup;
-  let featureCards = [];
-  let planCards = [];
-  let cta;
-  let gridBars = [];
-
-  function handlePointerMove(event) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    gsap.to(glow, {
-      x: event.clientX - rect.left - rect.width / 2,
-      y: event.clientY - rect.top - rect.height / 2,
-      duration: 0.45,
-      ease: 'power3.out'
-    });
-    const rotateY = gsap.utils.mapRange(0, rect.width, -9, 9, event.clientX - rect.left);
-    const rotateX = gsap.utils.mapRange(0, rect.height, 8, -8, event.clientY - rect.top);
-    gsap.to(mockup, {
-      rotateX, rotateY, y: -8, duration: 0.45, ease: 'power3.out',
-      transformPerspective: 1200, transformOrigin: 'center center'
-    });
-  }
-
-  function resetPointer() {
-    gsap.to(mockup, { rotateX: 0, rotateY: 0, y: 0, duration: 0.6, ease: 'power3.out' });
-  }
+  let heroImg;
+  let navEl;
+  let taglineEl;
+  let ctaEl;
+  let serviceCards = [];
 
   onMount(() => {
-    const ctx = gsap.context(() => {
-      gsap.set(['.hero-copy > *', '.hero-nav'], { y: 24, opacity: 0 });
-      gsap.set(mockup, { opacity: 0, scale: 0.92, y: 30, rotateX: 8 });
+    // Nav
+    gsap.fromTo(navEl, { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' });
 
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.to('.hero-nav', { opacity: 1, y: 0, duration: 0.7 })
-        .to('.hero-copy > *', { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 }, '-=0.35')
-        .to(mockup, { opacity: 1, scale: 1, y: 0, rotateX: 0, duration: 1.1 }, '-=0.8');
+    // Hero image - subtle float
+    gsap.to(heroImg, {
+      y: -18,
+      duration: 4,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
 
-      gsap.to('.orb-a', { scale: 1.15, opacity: 0.65, duration: 6, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-      gsap.to('.orb-b', { scale: 1.08, opacity: 0.35, duration: 8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-      gsap.to('.float-card', { y: '-=10', duration: 3.2, stagger: 0.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+    // Neon portal pulse on the glow rings
+    gsap.to('.portal-ring-1', {
+      opacity: 0.5,
+      scale: 1.03,
+      duration: 2.2,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut'
+    });
+    gsap.to('.portal-ring-2', {
+      opacity: 0.3,
+      scale: 1.06,
+      duration: 3,
+      repeat: -1,
+      yoyo: true,
+      ease: 'sine.inOut',
+      delay: 0.5
+    });
 
-      gridBars.forEach((bar, index) => {
-        gsap.to(bar, { height: 40 + ((index * 17) % 70), duration: 1.1 + index * 0.08, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-      });
+    // Hero text stagger
+    gsap.fromTo('.hero-line', 
+      { y: 60, opacity: 0, skewX: -3 }, 
+      { y: 0, opacity: 1, skewX: 0, duration: 1, stagger: 0.12, ease: 'power4.out', delay: 0.3 }
+    );
 
-      featureCards.forEach((card, index) => {
-        gsap.fromTo(card, { y: 40, opacity: 0 }, {
-          y: 0, opacity: 1, duration: 0.8, delay: index * 0.08, ease: 'power3.out',
-          scrollTrigger: { trigger: card, start: 'top 85%' }
-        });
-      });
+    gsap.fromTo('.hero-sub', 
+      { y: 20, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 0.9 }
+    );
 
-      planCards.forEach((card, index) => {
-        gsap.fromTo(card,
-          { y: 50, opacity: 0, rotateZ: index === 1 ? 0 : index === 0 ? -1.5 : 1.5 },
-          { y: 0, opacity: 1, rotateZ: 0, duration: 0.9, ease: 'power3.out',
-            scrollTrigger: { trigger: card, start: 'top 85%' } }
-        );
-      });
+    gsap.fromTo('.hero-ctas', 
+      { y: 20, opacity: 0 }, 
+      { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out', delay: 1.1 }
+    );
 
-      gsap.fromTo(cta, { y: 40, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
-        scrollTrigger: { trigger: cta, start: 'top 85%' }
-      });
-    }, hero);
+    // Scroll-triggered service cards
+    serviceCards.forEach((card, i) => {
+      if (!card) return;
+      gsap.fromTo(card,
+        { y: 50, opacity: 0 },
+        {
+          y: 0, opacity: 1, duration: 0.7, ease: 'power3.out',
+          scrollTrigger: { trigger: card, start: 'top 88%' },
+          delay: (i % 3) * 0.1
+        }
+      );
+    });
 
-    return () => ctx.revert();
+    // Section headings
+    gsap.utils.toArray('.reveal-heading').forEach(el => {
+      gsap.fromTo(el,
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%' } }
+      );
+    });
+
+    // Scan line ticker
+    gsap.to('.ticker-inner', {
+      x: '-50%',
+      duration: 22,
+      repeat: -1,
+      ease: 'none'
+    });
+
+    return () => ScrollTrigger.getAll().forEach(t => t.kill());
   });
+
+  function handleCardHover(e, enter) {
+    gsap.to(e.currentTarget, {
+      y: enter ? -6 : 0,
+      scale: enter ? 1.02 : 1,
+      duration: 0.3,
+      ease: 'power2.out'
+    });
+  }
 </script>
 
 <svelte:head>
-  <title>DigiDecs | Subscription Content for Digital Displays</title>
-  <meta name="description" content="DigiDecs keeps venue displays fresh with custom branded content, motion graphics, promos, and interactive digital experiences on a subscription basis." />
+  <title>DigiDecs — Digital Display Content for Venues</title>
+  <meta name="description" content="DigiDecs creates video content, interactive holes, and branded screen experiences for venues. Subscription content for digital displays." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
 </svelte:head>
 
-<!-- svelte-ignore a11y-no-static-element-interactions -->
-<div class="page" bind:this={hero} on:mousemove={handlePointerMove} on:mouseleave={resetPointer}>
-  <div class="bg-grid"></div>
-  <div class="orb orb-a"></div>
-  <div class="orb orb-b"></div>
-  <div class="pointer-glow" bind:this={glow}></div>
+<div class="site">
 
-  <section class="hero-shell">
-    <header class="hero-nav glass">
-      <div class="brand-wrap">
-        <div class="brand">digi<span>decs</span></div>
-        <div class="pill desktop-pill">Subscription content for digital displays</div>
+  <!-- NAV -->
+  <nav bind:this={navEl}>
+    <div class="nav-inner">
+      <div class="logo">digi<span>decs</span><sup>™</sup></div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#contact" class="nav-cta">Get in touch</a>
       </div>
-      <a href="#contact" class="btn btn-ghost">Book a demo</a>
-    </header>
+    </div>
+  </nav>
 
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow glass pink">Easy, custom &amp; branded content</div>
-        <h1>Keep your <span>digital displays alive.</span></h1>
-        <p class="lede">
-          DigiDecs is a subscription service that keeps your venue screens updated with polished,
-          branded visuals, motion content, promos, event graphics, and interactive display moments.
-          No more looping relics. No more last-minute scramble confetti.
-        </p>
-        <div class="actions">
-          <a href="#contact" class="btn btn-light">Start a subscription</a>
-          <a href="#examples" class="btn btn-ghost">See example content</a>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="portal-ring portal-ring-1"></div>
+      <div class="portal-ring portal-ring-2"></div>
+      <div class="hero-vignette"></div>
+    </div>
+
+    <div class="hero-image-wrap" bind:this={heroImg}>
+      <img src="/hero.png" alt="DigiDecs — dramatic venue display content" class="hero-img" />
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">As seen in Parkdean Resorts</div>
+      <h1>
+        <span class="hero-line">Your screens.</span>
+        <span class="hero-line accent-line">Alive.</span>
+      </h1>
+      <p class="hero-sub">
+        We create video content, interactive hole experiences, and branded display graphics 
+        for venues — on a subscription that keeps every screen spectacular, every month.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Start a subscription</a>
+        <a href="#services" class="btn-ghost">See what we do</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      {#each Array(2) as _}
+        <span>Video Content</span>
+        <span class="ticker-dot">✦</span>
+        <span>Interactive Holes</span>
+        <span class="ticker-dot">✦</span>
+        <span>Seasonal Campaigns</span>
+        <span class="ticker-dot">✦</span>
+        <span>Branded Screens</span>
+        <span class="ticker-dot">✦</span>
+        <span>Monthly Updates</span>
+        <span class="ticker-dot">✦</span>
+        <span>Motion Graphics</span>
+        <span class="ticker-dot">✦</span>
+        <span>Event Promos</span>
+        <span class="ticker-dot">✦</span>
+        <span>Welcome Screens</span>
+        <span class="ticker-dot">✦</span>
+      {/each}
+    </div>
+  </div>
+
+  <!-- INTRO STATEMENT -->
+  <section class="statement-section">
+    <div class="container">
+      <p class="statement reveal-heading">
+        Most venue screens are showing the same tired loop they set up two years ago. 
+        <strong>DigiDecs fixes that.</strong>
+      </p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <div class="section-label reveal-heading">What we do</div>
+      <h2 class="section-heading reveal-heading">
+        Content that makes<br /><em>venues feel designed.</em>
+      </h2>
+
+      <div class="services-grid">
+        {#each services as svc, i}
+          <!-- svelte-ignore a11y-no-static-element-interactions -->
+          <div 
+            class="service-card"
+            bind:this={serviceCards[i]}
+            on:mouseenter={(e) => handleCardHover(e, true)}
+            on:mouseleave={(e) => handleCardHover(e, false)}
+          >
+            <div class="svc-icon">{svc.icon}</div>
+            <h3>{svc.title}</h3>
+            <p>{svc.desc}</p>
+          </div>
+        {/each}
+      </div>
+    </div>
+  </section>
+
+  <!-- SPLIT FEATURE -->
+  <section class="feature-section" id="work">
+    <div class="container">
+      <div class="feature-split">
+        <div class="feature-copy">
+          <div class="section-label reveal-heading">The DigiDecs difference</div>
+          <h2 class="section-heading reveal-heading">
+            Not a one-off.<br /><em>An ongoing relationship.</em>
+          </h2>
+          <p class="reveal-heading">
+            Forget briefing an agency every time something changes. DigiDecs works as your 
+            always-on creative partner — updating screens for seasons, offers, events, and 
+            everything in between.
+          </p>
+          <ul class="feature-list">
+            <li class="reveal-heading"><span>✦</span> Seasonal campaigns built and swapped automatically</li>
+            <li class="reveal-heading"><span>✦</span> Fast-turnaround updates for promotions and events</li>
+            <li class="reveal-heading"><span>✦</span> Consistent brand presence across every screen</li>
+            <li class="reveal-heading"><span>✦</span> Interactive and motion content as standard</li>
+          </ul>
+          <div class="reveal-heading">
+            <a href="#contact" class="btn-primary">Talk to us about your venue</a>
+          </div>
         </div>
-        <div class="stats">
-          {#each stats as stat}
-            <div class="stat glass">
-              <strong>{stat.value}</strong>
-              <span>{stat.label}</span>
+
+        <div class="feature-visual reveal-heading">
+          <div class="screen-mockup">
+            <div class="sm-label">Live content · Updated this week</div>
+            <div class="sm-campaign">
+              <div class="sm-tag">Campaign</div>
+              <div class="sm-title">Easter<br />Spectacular</div>
+              <div class="sm-tags">
+                <span>Motion</span>
+                <span>Branded</span>
+                <span>Interactive</span>
+              </div>
             </div>
-          {/each}
+            <div class="sm-queue">
+              <div class="sm-queue-label">Queue</div>
+              <div class="sm-queue-item">
+                <div class="sq-dot cyan"></div>
+                <span>School holiday welcome screens</span>
+              </div>
+              <div class="sm-queue-item">
+                <div class="sq-dot magenta"></div>
+                <span>2-for-1 Tuesday promo</span>
+              </div>
+              <div class="sm-queue-item">
+                <div class="sq-dot orange"></div>
+                <span>Birthday package upsell</span>
+              </div>
+              <div class="sm-queue-item">
+                <div class="sq-dot cyan"></div>
+                <span>Halloween takeover — Oct</span>
+              </div>
+            </div>
+          </div>
+          <div class="feature-glow"></div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="mockup-wrap">
-        <div class="mockup glass" bind:this={mockup}>
-          <div class="mockup-screen">
-            <div class="screen-top">
-              <div>
-                <div class="mini-label">Live content deck</div>
-                <h3>Venue screen preview</h3>
-              </div>
-              <div class="badge">Updated this week</div>
-            </div>
-            <div class="screen-main">
-              <div class="campaign-card">
-                <div class="mini-label">Campaign</div>
-                <h4>Spring promo launch</h4>
-                <p>Animated offer slides, branded leaderboard visuals, and social-ready promo motion.</p>
-                <div class="tag-row">
-                  <span>Motion</span><span>Branded</span><span>Scheduled</span>
-                </div>
-              </div>
-              <div class="side-stack">
-                <div class="mini-panel glass-soft">
-                  <div class="panel-title">Upcoming content</div>
-                  <div class="panel-list">
-                    <div>Birthday package upsell</div>
-                    <div>Easter event promos</div>
-                    <div>School holiday welcome screens</div>
-                  </div>
-                </div>
-                <div class="mini-panel glass-soft">
-                  <div class="panel-title">Interactive moments</div>
-                  <div class="bars">
-                    {#each [1,2,3,4,5] as _, i}
-                      <div class="bar" bind:this={gridBars[i]}></div>
-                    {/each}
-                  </div>
-                </div>
-              </div>
-            </div>
-            {#each floatingCards as card}
-              <div class="float-card glass-soft" style={`left:${card.x}; top:${card.y}; transform: rotate(${card.r}deg);`}>
-                {card.title}
-              </div>
-            {/each}
+  <!-- PLANS -->
+  <section class="plans-section">
+    <div class="container">
+      <div class="section-label reveal-heading">Pricing</div>
+      <h2 class="section-heading reveal-heading">Simple subscriptions.<br /><em>No surprises.</em></h2>
+      <div class="plans-grid">
+        <div class="plan reveal-heading">
+          <div class="plan-tier">Refresh</div>
+          <div class="plan-price">Monthly subscription</div>
+          <p>Regular branded graphics and content updates for venues that want polished, current screens.</p>
+          <ul>
+            <li>Branded screen graphics</li>
+            <li>Regular content swaps</li>
+            <li>Promotions & events</li>
+            <li>Fast-turnaround updates</li>
+          </ul>
+          <a href="#contact" class="plan-btn">Get started</a>
+        </div>
+        <div class="plan plan-featured reveal-heading">
+          <div class="plan-badge">Most popular</div>
+          <div class="plan-tier">Showtime</div>
+          <div class="plan-price">Subscription + motion</div>
+          <p>Everything in Refresh, plus animated content and motion-led campaigns for a cinematic presence.</p>
+          <ul>
+            <li>Everything in Refresh</li>
+            <li>Animated promos</li>
+            <li>Motion-led campaigns</li>
+            <li>Launch & event content</li>
+          </ul>
+          <a href="#contact" class="plan-btn plan-btn-accent">Get started</a>
+        </div>
+        <div class="plan reveal-heading">
+          <div class="plan-tier">Interactive</div>
+          <div class="plan-price">Custom retainer</div>
+          <p>For venues that want reactive moments, display spectacle, and attraction-style digital content.</p>
+          <ul>
+            <li>Interactive display concepts</li>
+            <li>Attraction-style moments</li>
+            <li>Playable / reactive visuals</li>
+            <li>Ongoing creative direction</li>
+          </ul>
+          <a href="#contact" class="plan-btn">Let's talk</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <div class="cta-box reveal-heading">
+        <div class="cta-image-side">
+          <img src="/hero.png" alt="DigiDecs" class="cta-img" />
+          <div class="cta-img-overlay"></div>
+        </div>
+        <div class="cta-copy-side">
+          <div class="section-label">As seen in Parkdean Resorts</div>
+          <h2>Ready to make your screens spectacular?</h2>
+          <p>Tell us about your venue and we'll put together a content plan that fits.</p>
+          <div class="cta-actions">
+            <a href="mailto:hello@digidecs.co.uk" class="btn-primary">hello@digidecs.co.uk</a>
+            <a href="mailto:hello@digidecs.co.uk" class="btn-ghost">Book a demo call</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section features" id="examples">
-    <div class="feature-grid">
-      {#each features as feature, i}
-        <!-- svelte-ignore a11y-no-static-element-interactions -->
-        <article
-          class="feature-card glass"
-          bind:this={featureCards[i]}
-          on:mouseenter={(e) => gsap.to(e.currentTarget, { y: -8, scale: 1.02, boxShadow: '0 24px 80px rgba(205,70,255,0.18)', duration: 0.35, ease: 'power3.out' })}
-          on:mouseleave={(e) => gsap.to(e.currentTarget, { y: 0, scale: 1, boxShadow: '0 0 0 rgba(0,0,0,0)', duration: 0.35, ease: 'power3.out' })}
-        >
-          <div class="icon-dot"></div>
-          <h3>{feature.title}</h3>
-          <p>{feature.copy}</p>
-        </article>
-      {/each}
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="logo">digi<span>decs</span><sup>™</sup></div>
+      <p>Keeping your digital displays updated with easy, custom &amp; branded content.</p>
+      <p class="footer-small">© 2025 DigiDecs. As seen in Parkdean Resorts.</p>
     </div>
-  </section>
+  </footer>
 
-  <section class="section story">
-    <div class="story-copy">
-      <div class="eyebrow glass orange">Built for venues that want spectacle</div>
-      <h2>More than a screen. <span>A living part of the experience.</span></h2>
-      <p>
-        DigiDecs can support attraction promos, welcome screens, event campaigns, branded loops,
-        upsells, motion-led storytelling, and interactive hole content that makes the venue feel
-        designed rather than merely decorated.
-      </p>
-      <div class="check-list">
-        <div class="check glass-soft">Seasonal campaigns without rebuilding everything from scratch</div>
-        <div class="check glass-soft">Fast content swaps for events, offers, and launches</div>
-        <div class="check glass-soft">Higher-end brand presentation across all venue displays</div>
-      </div>
-    </div>
-    <div class="plan-grid">
-      {#each plans as plan, i}
-        <!-- svelte-ignore a11y-no-static-element-interactions -->
-        <article
-          class:featured={i === 1}
-          class="plan-card glass"
-          bind:this={planCards[i]}
-          on:mouseenter={(e) => gsap.to(e.currentTarget, { y: -12, rotateZ: i===1?0:i===0?-1:1, duration: 0.35, ease: 'power3.out' })}
-          on:mouseleave={(e) => gsap.to(e.currentTarget, { y: 0, rotateZ: 0, duration: 0.35, ease: 'power3.out' })}
-        >
-          <div class="plan-name">{plan.name}</div>
-          <div class="plan-price">{plan.price}</div>
-          <p>{plan.desc}</p>
-          <ul>
-            {#each plan.bullets as bullet}
-              <li>{bullet}</li>
-            {/each}
-          </ul>
-        </article>
-      {/each}
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="cta glass" bind:this={cta} id="contact">
-      <div class="cta-copy">
-        <div class="pill">As seen in Parkdean Resorts</div>
-        <h2>Your screens deserve better than a stale loop.</h2>
-        <p>Bring DigiDecs in as your on-call creative engine for digital displays, motion content, and venue-wide visual polish.</p>
-      </div>
-      <div class="cta-actions">
-        <a href="mailto:hello@digidecs.co.uk" class="btn btn-light">Get pricing</a>
-        <a href="mailto:hello@digidecs.co.uk" class="btn btn-ghost">Talk about your venue</a>
-      </div>
-    </div>
-  </section>
 </div>
 
 <style>
-  :global(html){scroll-behavior:smooth}
-  :global(body){margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#070916;color:white}
-  :global(*){box-sizing:border-box}
+  :global(*) { box-sizing: border-box; margin: 0; padding: 0; }
 
-  .page{position:relative;overflow:hidden;min-height:100vh;background:radial-gradient(circle at top left,rgba(248,75,255,0.12),transparent 22%),radial-gradient(circle at bottom right,rgba(0,216,255,0.1),transparent 24%),linear-gradient(180deg,#070916 0%,#090d1b 100%)}
-  .bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.045) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(circle at center,black 40%,transparent 85%);pointer-events:none}
-  .orb{position:absolute;border-radius:999px;filter:blur(80px);pointer-events:none}
-  .orb-a{width:28rem;height:28rem;left:-8rem;top:-6rem;background:rgba(188,44,255,0.28)}
-  .orb-b{width:30rem;height:30rem;right:-8rem;top:8rem;background:rgba(0,212,255,0.18)}
-  .pointer-glow{position:absolute;left:50%;top:35%;width:36rem;height:36rem;border-radius:999px;background:radial-gradient(circle,rgba(255,255,255,0.12),rgba(255,255,255,0.04) 28%,transparent 62%);filter:blur(10px);pointer-events:none;transform:translate(-50%,-50%)}
-  .hero-shell,.section{position:relative;z-index:2;width:min(1280px,calc(100% - 32px));margin:0 auto}
-  .hero-shell{padding:24px 0 72px}
-  .section{padding:18px 0 88px}
-  .glass{background:linear-gradient(180deg,rgba(255,255,255,0.09),rgba(255,255,255,0.045));border:1px solid rgba(255,255,255,0.11);box-shadow:0 20px 80px rgba(0,0,0,0.18);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-  .glass-soft{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-  .hero-nav{padding:16px 18px;border-radius:24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .brand-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .brand{padding:10px 14px;border-radius:18px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);font-size:1.45rem;font-weight:900;letter-spacing:-0.04em;line-height:1}
-  .brand span{color:#ff9d3c}
-  .pill,.eyebrow{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 14px;font-size:0.92rem;color:rgba(255,255,255,0.86);width:fit-content}
-  .desktop-pill{color:rgba(255,255,255,0.68);background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08)}
-  .pink{color:#ffd7ff;background:rgba(215,74,255,0.14);border:1px solid rgba(215,74,255,0.22)}
-  .orange{color:#ffe2bc;background:rgba(255,155,59,0.14);border:1px solid rgba(255,155,59,0.22)}
-  .hero-grid{margin-top:32px;display:grid;grid-template-columns:1.02fr 0.98fr;gap:36px;align-items:center}
-  .hero-copy h1,.story-copy h2,.cta h2{margin:0;letter-spacing:-0.055em;line-height:0.94;font-weight:950}
-  .hero-copy h1{margin-top:18px;font-size:clamp(3.6rem,8vw,6.9rem);max-width:10ch}
-  .hero-copy h1 span,.story-copy h2 span{display:block;background:linear-gradient(90deg,#ffffff 0%,#f7cdfb 50%,#ffcf91 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lede,.story-copy p,.cta p,.plan-card p,.feature-card p{color:rgba(255,255,255,0.72);line-height:1.75}
-  .lede{max-width:40rem;margin:22px 0 0;font-size:1.12rem}
-  .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:999px;text-decoration:none;font-weight:700;transition:transform 0.25s ease,background 0.25s ease,border-color 0.25s ease}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-light{color:#060812;background:white}
-  .btn-ghost{color:white;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12)}
-  .stats{margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:760px}
-  .stat{border-radius:28px;padding:20px}
-  .stat strong{display:block;font-size:2rem;font-weight:900;letter-spacing:-0.04em}
-  .stat span{display:block;margin-top:8px;color:rgba(255,255,255,0.62);line-height:1.4;font-size:0.94rem}
-  .mockup-wrap{position:relative;perspective:1400px}
-  .mockup{border-radius:34px;padding:14px;transform-style:preserve-3d}
-  .mockup-screen{position:relative;min-height:720px;overflow:hidden;border-radius:28px;border:1px solid rgba(255,255,255,0.09);background:radial-gradient(circle at top left,rgba(255,88,245,0.22),transparent 22%),radial-gradient(circle at bottom right,rgba(0,212,255,0.16),transparent 18%),linear-gradient(180deg,#0b1020 0%,#11182d 100%);padding:24px}
-  .screen-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
-  .mini-label,.plan-name,.panel-title{text-transform:uppercase;letter-spacing:0.25em;font-size:0.72rem;color:rgba(255,255,255,0.48)}
-  .screen-top h3,.campaign-card h4,.cta h2,.story-copy h2{margin:8px 0 0}
-  .screen-top h3{font-size:1.8rem;letter-spacing:-0.04em}
-  .badge{border-radius:999px;padding:10px 14px;background:rgba(74,222,128,0.12);color:#d8ffe8;border:1px solid rgba(74,222,128,0.18);font-size:0.84rem;white-space:nowrap}
-  .screen-main{display:grid;grid-template-columns:1.18fr 0.82fr;gap:18px;margin-top:20px}
-  .campaign-card{border-radius:28px;padding:24px;min-height:320px;background:linear-gradient(135deg,rgba(236,72,153,0.3),rgba(124,58,237,0.16),rgba(255,157,60,0.24));border:1px solid rgba(255,255,255,0.1);position:relative;overflow:hidden}
-  .campaign-card::after{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:999px;background:rgba(255,255,255,0.12);filter:blur(18px)}
-  .campaign-card h4{font-size:2.3rem;line-height:0.95;letter-spacing:-0.05em;margin-bottom:12px}
-  .campaign-card p{max-width:26ch;color:rgba(255,255,255,0.76)}
-  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-  .tag-row span{border-radius:999px;padding:9px 12px;font-size:0.78rem;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.85)}
-  .side-stack{display:grid;gap:16px}
-  .mini-panel{border-radius:26px;padding:18px}
-  .panel-list{display:grid;gap:10px;margin-top:14px}
-  .panel-list div{background:rgba(255,255,255,0.05);border-radius:18px;padding:12px 14px;color:rgba(255,255,255,0.84)}
-  .bars{display:flex;align-items:flex-end;gap:8px;height:96px;margin-top:18px}
-  .bar{flex:1;height:26px;border-radius:18px 18px 6px 6px;background:linear-gradient(180deg,#7ae7ff 0%,#f348e5 52%,#ffb04b 100%)}
-  .float-card{position:absolute;z-index:3;padding:10px 14px;border-radius:16px;font-size:0.78rem;color:rgba(255,255,255,0.86)}
-  .feature-grid,.plan-grid{display:grid;gap:16px}
-  .feature-grid{grid-template-columns:repeat(4,1fr)}
-  .feature-card,.plan-card,.cta{border-radius:32px}
-  .feature-card{padding:26px}
-  .feature-card h3{margin:18px 0 10px;font-size:1.35rem;letter-spacing:-0.03em}
-  .icon-dot{width:52px;height:52px;border-radius:18px;background:linear-gradient(135deg,#ff4fd8 0%,#ffb44c 100%);box-shadow:0 20px 50px rgba(255,103,209,0.26)}
-  .story{display:grid;grid-template-columns:0.9fr 1.1fr;gap:24px;align-items:center}
-  .story-copy h2{margin-top:18px;font-size:clamp(3rem,6vw,5.5rem);max-width:9ch}
-  .story-copy p{max-width:42rem;margin-top:18px;font-size:1.06rem}
-  .check-list{display:grid;gap:12px;margin-top:26px}
-  .check{padding:16px 18px;border-radius:22px;color:rgba(255,255,255,0.88)}
-  .plan-grid{grid-template-columns:repeat(3,1fr)}
-  .plan-card{padding:26px}
-  .plan-card.featured{background:linear-gradient(180deg,rgba(214,68,255,0.18),rgba(255,255,255,0.05))}
-  .plan-price{margin-top:10px;font-size:1.9rem;font-weight:900;letter-spacing:-0.04em}
-  .plan-card ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
-  .plan-card li{position:relative;padding-left:18px;color:rgba(255,255,255,0.86)}
-  .plan-card li::before{content:'•';position:absolute;left:0;color:#f08cff}
-  .cta{padding:34px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:radial-gradient(circle at top right,rgba(255,166,64,0.14),transparent 26%),radial-gradient(circle at bottom left,rgba(207,77,255,0.18),transparent 30%),linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.04))}
-  .cta h2{margin-top:18px;font-size:clamp(2.8rem,5.2vw,5rem);max-width:12ch}
-  .cta-actions{display:flex;flex-direction:column;gap:12px}
-
-  @media(max-width:1100px){
-    .hero-grid,.story{grid-template-columns:1fr}
-    .feature-grid,.plan-grid,.stats{grid-template-columns:repeat(2,1fr)}
-    .cta{grid-template-columns:1fr}
-    .cta h2,.story-copy h2{max-width:none}
+  :global(html) {
+    scroll-behavior: smooth;
+    background: #080808;
   }
-  @media(max-width:760px){
-    .hero-shell{padding-top:14px;padding-bottom:56px}
-    .hero-nav{padding:14px}
-    .desktop-pill,.float-card{display:none}
-    .feature-grid,.plan-grid,.stats,.screen-main{grid-template-columns:1fr}
-    .mockup-screen{min-height:auto}
-    .screen-top{flex-direction:column;align-items:flex-start}
-    .campaign-card h4{font-size:1.8rem}
-    .hero-copy h1{font-size:clamp(2.8rem,14vw,4.4rem)}
-    .section{padding-bottom:60px}
-    .cta,.feature-card,.plan-card,.stat,.mockup,.hero-nav{border-radius:24px}
+
+  :global(body) {
+    font-family: 'DM Sans', sans-serif;
+    background: #080808;
+    color: #f0ede8;
+    overflow-x: hidden;
+  }
+
+  /* ── CSS VARS ── */
+  .site {
+    --cyan: #00e5ff;
+    --magenta: #ff2d9b;
+    --orange: #ff6b1a;
+    --dark: #080808;
+    --dark-2: #0f0f0f;
+    --dark-3: #161616;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0ede8;
+    --muted: rgba(240,237,232,0.55);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+  .logo span { color: var(--orange); }
+  .logo sup { font-size: 0.55rem; vertical-align: super; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    color: var(--text) !important;
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.06) !important;
+    transition: background 0.2s, border-color 0.2s !important;
+  }
+  .nav-cta:hover {
+    background: rgba(255,255,255,0.12) !important;
+    border-color: rgba(255,255,255,0.18) !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: #060608;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .portal-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 2px solid;
+  }
+
+  .portal-ring-1 {
+    width: 70vmin;
+    height: 70vmin;
+    border-color: var(--cyan);
+    box-shadow: 0 0 60px var(--cyan), inset 0 0 60px rgba(0,229,255,0.05);
+    opacity: 0.7;
+  }
+
+  .portal-ring-2 {
+    width: 85vmin;
+    height: 85vmin;
+    border-color: var(--magenta);
+    box-shadow: 0 0 80px var(--magenta), inset 0 0 80px rgba(255,45,155,0.04);
+    opacity: 0.35;
+  }
+
+  .hero-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at center top, transparent 20%, rgba(6,6,8,0.5) 70%),
+      linear-gradient(to bottom, transparent 30%, rgba(6,6,8,0.85) 80%, #060608 100%),
+      linear-gradient(to right, rgba(6,6,8,0.6) 0%, transparent 30%, transparent 70%, rgba(6,6,8,0.6) 100%);
+  }
+
+  .hero-image-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .hero-img {
+    width: 100%;
+    max-width: 700px;
+    height: 100%;
+    max-height: 95vh;
+    object-fit: contain;
+    object-position: center top;
+    filter: drop-shadow(0 0 80px rgba(0,229,255,0.2)) drop-shadow(0 0 120px rgba(255,45,155,0.1));
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    padding: 0 40px 100px;
+    max-width: 700px;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    border: 1px solid rgba(0,229,255,0.3);
+    padding: 8px 16px;
+    border-radius: 3px;
+    margin-bottom: 24px;
+    background: rgba(0,229,255,0.06);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 28px;
+  }
+
+  .hero-line {
+    display: block;
+  }
+
+  .accent-line {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--cyan);
+    text-shadow: 0 0 40px rgba(0,229,255,0.5);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 38rem;
+    margin-bottom: 36px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    right: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 10;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--muted);
+  }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    padding: 16px 28px;
+    background: var(--cyan);
+    color: #080808;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0,229,255,0.35);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    padding: 16px 28px;
+    background: transparent;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--dark-2);
+    overflow: hidden;
+    padding: 14px 0;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-flex;
+    gap: 0;
+    will-change: transform;
+  }
+
+  .ticker-inner span {
+    padding: 0 24px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .ticker-dot { color: var(--cyan) !important; }
+
+  /* ── SHARED ── */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 16px;
+  }
+
+  .section-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 48px;
+  }
+
+  .section-heading em {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text);
+  }
+
+  /* ── STATEMENT ── */
+  .statement-section {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .statement {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    color: var(--muted);
+    max-width: 900px;
+  }
+
+  .statement strong {
+    color: var(--text);
+  }
+
+  /* ── SERVICES ── */
+  .services-section {
+    padding: 120px 0;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    padding: 40px 36px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--dark-2);
+    cursor: default;
+    transition: background 0.3s;
+  }
+
+  .service-card:hover { background: var(--dark-3); }
+
+  .svc-icon {
+    font-size: 1.4rem;
+    color: var(--cyan);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .service-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── FEATURE SPLIT ── */
+  .feature-section {
+    padding: 120px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .feature-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .feature-copy p {
+    color: var(--muted);
+    line-height: 1.75;
+    font-size: 1rem;
+    margin-bottom: 32px;
+  }
+
+  .feature-list {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .feature-list li span { color: var(--cyan); flex-shrink: 0; }
+
+  .feature-visual {
+    position: relative;
+  }
+
+  .feature-glow {
+    position: absolute;
+    inset: -40px;
+    background: radial-gradient(circle at center, rgba(0,229,255,0.06), transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .screen-mockup {
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .screen-mockup::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  }
+
+  .sm-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .sm-campaign {
+    background: linear-gradient(135deg, rgba(0,229,255,0.12), rgba(255,45,155,0.08));
+    border: 1px solid rgba(0,229,255,0.15);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .sm-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+    margin-bottom: 10px;
+  }
+
+  .sm-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    line-height: 0.9;
+    letter-spacing: 0.04em;
+    margin-bottom: 16px;
+  }
+
+  .sm-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .sm-tags span {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .sm-queue { }
+  .sm-queue-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .sm-queue-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: rgba(240,237,232,0.8);
+  }
+
+  .sq-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .sq-dot.cyan { background: var(--cyan); }
+  .sq-dot.magenta { background: var(--magenta); }
+  .sq-dot.orange { background: var(--orange); }
+
+  /* ── PLANS ── */
+  .plans-section {
+    padding: 120px 0;
+    border-top: 1px solid var(--border);
+    background: var(--dark-2);
+  }
+
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    border: 1px solid var(--border);
+  }
+
+  .plan {
+    padding: 44px 36px;
+    background: var(--dark-2);
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+
+  .plan-featured {
+    background: var(--dark-3);
+  }
+
+  .plan-featured::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--magenta));
+  }
+
+  .plan-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    border: 1px solid rgba(0,229,255,0.3);
+    padding: 5px 12px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+    background: rgba(0,229,255,0.06);
+  }
+
+  .plan-tier {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .plan-price {
+    font-size: 0.82rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .plan p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+
+  .plan ul {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .plan li {
+    font-size: 0.88rem;
+    color: rgba(240,237,232,0.8);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .plan li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+    font-size: 0.75rem;
+  }
+
+  .plan-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 13px 24px;
+    background: transparent;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.88rem;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+  .plan-btn:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.05); }
+
+  .plan-btn-accent {
+    background: var(--cyan);
+    color: #080808;
+    border-color: var(--cyan);
+    font-weight: 700;
+  }
+  .plan-btn-accent:hover { box-shadow: 0 8px 30px rgba(0,229,255,0.3); background: var(--cyan) !important; }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 120px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .cta-box {
+    display: grid;
+    grid-template-columns: 0.7fr 1fr;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--dark-3);
+  }
+
+  .cta-image-side {
+    position: relative;
+    min-height: 480px;
+    overflow: hidden;
+  }
+
+  .cta-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  .cta-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 60%, var(--dark-3) 100%);
+  }
+
+  .cta-copy-side {
+    padding: 60px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .cta-copy-side .section-label { margin-bottom: 4px; }
+
+  .cta-copy-side h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .cta-copy-side p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 36rem;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 60px 0;
+    background: var(--dark);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  footer p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    max-width: 40rem;
+  }
+
+  .footer-small { font-size: 0.78rem !important; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .feature-split { grid-template-columns: 1fr; gap: 60px; }
+    .services-grid, .plans-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .hero-content { padding: 0 20px 80px; }
+    .container { padding: 0 20px; }
+    .services-grid, .plans-grid { grid-template-columns: 1fr; }
+    .cta-box { grid-template-columns: 1fr; }
+    .cta-image-side { min-height: 300px; }
+    .cta-img-overlay { background: linear-gradient(to bottom, transparent 50%, var(--dark-3) 100%); }
+    .section-heading { margin-bottom: 32px; }
+    h1 { font-size: clamp(4rem, 18vw, 7rem); }
   }
 </style>
